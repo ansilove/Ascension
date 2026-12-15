@@ -963,22 +963,59 @@ static void SVMigrateLegacyColorDefaults(void)
 	rootObject = [NSMutableDictionary dictionary];
 	[rootObject setValue:self.themesArray forKey:@"themesArray"];
 	
-	NSData *data = [NSKeyedArchiver archivedDataWithRootObject:rootObject requiringSecureCoding:NO error:nil];
+	NSData *data = [NSKeyedArchiver archivedDataWithRootObject:rootObject requiringSecureCoding:YES error:nil];
 	[data writeToFile:path atomically:YES];
 }
 
 - (void)loadThemeLibraryFromDisk
 {
 	NSString *path = self.pathForThemeLibraryFile;
-	
-	NSDictionary *rootObject;
+
+	NSDictionary *rootObject = nil;
+	BOOL loadedLegacy = NO;
 	NSData *data = [NSData dataWithContentsOfFile:path];
 	if (data) {
-		rootObject = [NSKeyedUnarchiver unarchivedObjectOfClasses:[NSSet setWithObjects:[NSDictionary class], [NSMutableDictionary class], [NSMutableArray class], [NSArray class], [SVThemeObject class], [NSString class], [NSColor class], nil] fromData:data error:nil];
+		NSSet *allowedClasses = [NSSet setWithObjects:[NSDictionary class],
+		                        [NSMutableDictionary class],
+		                        [NSArray class],
+		                        [NSMutableArray class],
+		                        [SVThemeObject class],
+		                        [NSString class],
+		                        [NSColor class],
+		                        [NSColorSpace class],
+		                        [NSNumber class],
+		                        [NSData class],
+		                        nil];
+		@try {
+			rootObject = [NSKeyedUnarchiver unarchivedObjectOfClasses:allowedClasses
+			                                                 fromData:data
+			                                                    error:NULL];
+		} @catch (NSException *exception) {
+			rootObject = nil;
+		}
+		if (![rootObject isKindOfClass:[NSDictionary class]]) {
+			// Keyed archives written before SVThemeObject adopted NSSecureCoding.
+			@try {
+				NSKeyedUnarchiver *unarchiver = [[NSKeyedUnarchiver alloc] initForReadingFromData:data error:NULL];
+				unarchiver.requiresSecureCoding = NO;
+				id legacy = [unarchiver decodeObjectForKey:NSKeyedArchiveRootObjectKey];
+				[unarchiver finishDecoding];
+				if ([legacy isKindOfClass:[NSDictionary class]]) {
+					rootObject = legacy;
+					loadedLegacy = YES;
+				}
+			} @catch (NSException *exception) {
+				rootObject = nil;
+			}
+		}
 	}
 	if ([rootObject valueForKey:@"themesArray"] != nil)
 	{
 		self.themesArray = [rootObject valueForKey:@"themesArray"];
+		if (loadedLegacy) {
+			// Persist the theme library in the modern secure format.
+			[self saveThemeLibraryToDisk:nil];
+		}
 	}
 	else {
 		[self generateStandardThemes];
