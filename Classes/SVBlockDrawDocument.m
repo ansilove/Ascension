@@ -882,27 +882,27 @@
 
 	// Read font color data from user defaults.
 	NSData *fontColorData = [defaults objectForKey:@"fontColor"];
-	self.fontColor = [NSKeyedUnarchiver unarchivedObjectOfClass:[NSColor class] fromData:fontColorData error:nil];
+	self.fontColor = SVUnarchiveColorData(fontColorData);
 	if (!self.fontColor) self.fontColor = [NSColor whiteColor];
 
 	// Restore background color data from user defaults.
 	NSData *bgrndColorData = [defaults objectForKey:@"backgroundColor"];
-	self.backgroundColor = [NSKeyedUnarchiver unarchivedObjectOfClass:[NSColor class] fromData:bgrndColorData error:nil];
+	self.backgroundColor = SVUnarchiveColorData(bgrndColorData);
 	if (!self.backgroundColor) self.backgroundColor = [NSColor blackColor];
 
 	// Load cursor color data from the user defaults.
 	NSData *cursorColorData = [defaults objectForKey:@"cursorColor"];
-	self.cursorColor = [NSKeyedUnarchiver unarchivedObjectOfClass:[NSColor class] fromData:cursorColorData error:nil];
+	self.cursorColor = SVUnarchiveColorData(cursorColorData);
 	if (!self.cursorColor) self.cursorColor = [NSColor whiteColor];
 
 	// Get the link color data from user defaults.
 	NSData *linkColorData = [defaults objectForKey:@"linkColor"];
-	self.linkColor = [NSKeyedUnarchiver unarchivedObjectOfClass:[NSColor class] fromData:linkColorData error:nil];
+	self.linkColor = SVUnarchiveColorData(linkColorData);
 	if (!self.linkColor) self.linkColor = [NSColor greenColor];
 
 	// Restore color data for selected text from user defaults.
 	NSData *selectionColorData = [defaults objectForKey:@"selectionColor"];
-	self.selectionColor = [NSKeyedUnarchiver unarchivedObjectOfClass:[NSColor class] fromData:selectionColorData error:nil];
+	self.selectionColor = SVUnarchiveColorData(selectionColorData);
 	if (!self.selectionColor) self.selectionColor = [NSColor colorWithWhite:0.2 alpha:1.0];
 }
 

@@ -15,6 +15,86 @@
 
 #define selfBundleID @"com.byteproject.Ascension"
 
+#pragma mark -
+#pragma mark Color archive helpers
+
+static NSSet *SVAllowedColorClasses(void)
+{
+	return [NSSet setWithObjects:[NSColor class],
+	        [NSColorSpace class],
+	        [NSString class],
+	        [NSNumber class],
+	        [NSArray class],
+	        [NSDictionary class],
+	        [NSData class],
+	        nil];
+}
+
+NSColor *SVUnarchiveColorData(id data)
+{
+	if (![data isKindOfClass:[NSData class]]) return nil;
+
+	NSColor *color = nil;
+	@try {
+		color = [NSKeyedUnarchiver unarchivedObjectOfClasses:SVAllowedColorClasses()
+		                                            fromData:(NSData *)data
+		                                               error:NULL];
+	} @catch (NSException *exception) {
+		color = nil;
+	}
+	if ([color isKindOfClass:[NSColor class]]) return color;
+
+	// Legacy defaults written by NSArchiver (typedstream) before macOS 10.14.
+	@try {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+		id legacy = [NSUnarchiver unarchiveObjectWithData:(NSData *)data];
+#pragma clang diagnostic pop
+		if ([legacy isKindOfClass:[NSColor class]]) return legacy;
+	} @catch (NSException *exception) {
+		(void)exception;
+	}
+
+	return nil;
+}
+
+NSData *SVArchiveColorData(NSColor *color)
+{
+	if (![color isKindOfClass:[NSColor class]]) return nil;
+	return [NSKeyedArchiver archivedDataWithRootObject:color
+	                          requiringSecureCoding:YES
+	                                          error:NULL];
+}
+
+static void SVMigrateLegacyColorDefaults(void)
+{
+	NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+	NSArray *keys = @[@"fontColor", @"backgroundColor", @"cursorColor",
+	                  @"linkColor", @"selectionColor"];
+	for (NSString *key in keys) {
+		id data = [defaults objectForKey:key];
+		if (![data isKindOfClass:[NSData class]]) continue;
+
+		id color = nil;
+		@try {
+			color = [NSKeyedUnarchiver unarchivedObjectOfClasses:SVAllowedColorClasses()
+			                                            fromData:(NSData *)data
+			                                               error:NULL];
+		} @catch (NSException *exception) {
+			color = nil;
+		}
+		if ([color isKindOfClass:[NSColor class]]) continue;
+
+		color = SVUnarchiveColorData(data);
+		if ([color isKindOfClass:[NSColor class]]) {
+			NSData *modern = SVArchiveColorData(color);
+			if (modern) {
+				[defaults setObject:modern forKey:key];
+			}
+		}
+	}
+}
+
 @implementation SVPreferences
 
 # pragma mark -
@@ -194,6 +274,9 @@
 		NSData *selectionColorData = [NSKeyedArchiver archivedDataWithRootObject:customGrayScale requiringSecureCoding:YES error:nil];
 		[defaults setObject:selectionColorData forKey:@"selectionColor"];
 	}
+
+	// Convert colour values written by older versions (typedstream) to secure keyed archives.
+	SVMigrateLegacyColorDefaults();
 }
 
 - (IBAction)restoreUserDefaults:(id)sender
@@ -900,6 +983,46 @@
 	else {
 		[self generateStandardThemes];
 	}
+}
+
+@end
+
+#pragma mark -
+#pragma mark Color archive transformer
+
+// Replaces the deprecated NSUnarchiveFromData / NSKeyedUnarchiveFromData
+// bindings transformers used by the colour wells in Preferences.xib.
+// Decodes both modern keyed archives and legacy typedstream data.
+
+@interface SVColorArchiveTransformer : NSValueTransformer
+@end
+
+@implementation SVColorArchiveTransformer
+
++ (void)load
+{
+	[self setValueTransformer:[[SVColorArchiveTransformer alloc] init]
+	                  forName:@"SVColorArchiveTransformer"];
+}
+
++ (BOOL)allowsReverseTransformation
+{
+	return YES;
+}
+
++ (Class)transformedValueClass
+{
+	return [NSColor class];
+}
+
+- (id)transformedValue:(id)value
+{
+	return SVUnarchiveColorData(value);
+}
+
+- (id)reverseTransformedValue:(id)value
+{
+	return SVArchiveColorData(value);
 }
 
 @end

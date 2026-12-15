@@ -880,7 +880,7 @@
                         <action selector="changeBgrndColor:" target="119" id="158"/>
                         <binding destination="42" name="value" keyPath="values.backgroundColor" id="165">
                             <dictionary key="options">
-                                <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                <string key="NSValueTransformerName">SVColorArchiveTransformer</string>
                             </dictionary>
                         </binding>
                     </connections>
@@ -902,7 +902,7 @@
                         <action selector="changeFontColor:" target="119" id="155"/>
                         <binding destination="42" name="value" keyPath="values.fontColor" id="153">
                             <dictionary key="options">
-                                <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                <string key="NSValueTransformerName">SVColorArchiveTransformer</string>
                             </dictionary>
                         </binding>
                     </connections>
@@ -924,7 +924,7 @@
                         <action selector="changeLinkColor:" target="119" id="184"/>
                         <binding destination="42" name="value" keyPath="values.linkColor" id="188">
                             <dictionary key="options">
-                                <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                <string key="NSValueTransformerName">SVColorArchiveTransformer</string>
                             </dictionary>
                         </binding>
                     </connections>
@@ -955,7 +955,7 @@
                         <action selector="changeCursorColor:" target="119" id="177"/>
                         <binding destination="42" name="value" keyPath="values.cursorColor" id="182">
                             <dictionary key="options">
-                                <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                <string key="NSValueTransformerName">SVColorArchiveTransformer</string>
                             </dictionary>
                         </binding>
                     </connections>
@@ -968,7 +968,7 @@
                         <action selector="changeSelectionColor:" target="119" id="281"/>
                         <binding destination="42" name="value" keyPath="values.selectionColor" id="284">
                             <dictionary key="options">
-                                <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                <string key="NSValueTransformerName">SVColorArchiveTransformer</string>
                             </dictionary>
                         </binding>
                     </connections>
