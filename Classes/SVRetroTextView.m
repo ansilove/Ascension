@@ -31,8 +31,9 @@
 
 - (void)drawRect:(NSRect)rect
 {
-    // Define CGContext reference.
-    CGContextRef ctxt = [[NSGraphicsContext currentContext] graphicsPort];
+    // Define CGContext reference. NSGraphicsContext's -graphicsPort is deprecated
+    // in favour of its typed -CGContext accessor.
+    CGContextRef ctxt = [[NSGraphicsContext currentContext] CGContext];
     
     // Antialiasing.
     CGContextSetShouldAntialias(ctxt, false);

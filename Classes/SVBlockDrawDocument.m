@@ -16,6 +16,7 @@
 #import "NSImage+SVExtensions.h"
 #import "RFOverlayScrollView.h"
 #import "RFOverlayScroller.h"
+#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 
 // helpers
 #define ansiEscapeSeq @"[0m"
@@ -51,7 +52,7 @@
 
 - (id)init
 {
-   if (self == [super init]) 
+   if ((self = [super init]))
    {
 	   // If there is no content string, create one.
 	   if (self.contentString == nil) {
@@ -179,7 +180,7 @@
 	if (self.contentString.length < 1 && self.isUsingAnsiLove == NO)
     {
 		self.newContentWidth = [defaults floatForKey:@"newContentWidth"];
-		self.newContentHeight = [defaults floatForKey:@"newContentWidth"];
+		self.newContentHeight = [defaults floatForKey:@"newContentHeight"];
         
         // Apply content hight and width for new documents.
         [self.mainWindow setContentSize:NSMakeSize(self.newContentWidth, self.newContentHeight)];
@@ -272,7 +273,9 @@
         // Hack to surpress adding .NFO to files with custom suffix.
         [savePanel setNameFieldStringValue:[self displayName]];
     }
-    [savePanel setAllowsOtherFileTypes:YES];
+    // Equivalent to the deprecated -setAllowsOtherFileTypes:YES:
+    // giving the panel UTTypeData lets the user save with any file suffix.
+    savePanel.allowedContentTypes = @[UTTypeData];
     
     return YES;
 }
@@ -674,10 +677,8 @@
     [self.exportPanel setDirectoryURL:workingDirectory];
     [self.exportPanel setNameFieldStringValue:[NSString stringWithFormat:@"%@.png", fileNameWithoutSuffix]];
 
-    // Register PNG as only legitimate suffix.
-    NSArray *reqOutTypes = [NSArray arrayWithObjects:@"png", nil];
-    [self.exportPanel setAllowedFileTypes:reqOutTypes];
-    [self.exportPanel setAllowsOtherFileTypes:NO];
+    // Register PNG as the only legitimate content type.
+    self.exportPanel.allowedContentTypes = @[UTTypePNG];
 
     // Let's optionally see the PNG extension in exportPanel.
     [self.exportPanel setCanSelectHiddenExtension:YES];
@@ -1835,7 +1836,7 @@
 {
 	// Get the fileSize as NSNumber and return it as string.
 	NSFileManager *fileManager = [NSFileManager new];
-	NSNumber *fSize = [NSNumber numberWithInt:([[fileManager attributesOfItemAtPath:self.iFilePath error:nil] fileSize])];
+	NSNumber *fSize = [NSNumber numberWithUnsignedLongLong:([[fileManager attributesOfItemAtPath:self.iFilePath error:nil] fileSize])];
 	return [NSString stringWithFormat:@"%@ bytes", fSize];
 }
 
@@ -1940,10 +1941,10 @@
     self.renderedAnsiImage.size = rep.size;
     [self.renderedAnsiImage addRepresentation:rep];
     
-    // To display our ANSi .png create an NSTextAttachment and corresponding cell.
-    NSTextAttachmentCell *attachmentCell = [[NSTextAttachmentCell alloc] initImageCell:self.renderedAnsiImage];
+    // To display our ANSi .png create an NSTextAttachment. Assigning the image
+    // directly replaces the deprecated NSTextAttachmentCell approach.
     NSTextAttachment *attachment = [NSTextAttachment new];
-    [attachment setAttachmentCell:attachmentCell];
+    attachment.image = self.renderedAnsiImage;
     
     // Now generate an attributed String with our .png attachment.
     NSAttributedString *imageString = [NSAttributedString new];
@@ -2157,10 +2158,10 @@
     self.renderedAnsiImage.size = rep.size;
     [self.renderedAnsiImage addRepresentation:rep];
     
-    // To display our ANSi .png create an NSTextAttachment and corresponding cell.
-    NSTextAttachmentCell *attachmentCell = [[NSTextAttachmentCell alloc] initImageCell:self.renderedAnsiImage];
+    // To display our ANSi .png create an NSTextAttachment. Assigning the image
+    // directly replaces the deprecated NSTextAttachmentCell approach.
     NSTextAttachment *attachment = [NSTextAttachment new];
-    [attachment setAttachmentCell:attachmentCell];
+    attachment.image = self.renderedAnsiImage;
     
     // Now generate an attributed String with our .png attachment.
     NSAttributedString *imageString = [NSAttributedString new];

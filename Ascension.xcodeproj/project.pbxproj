@@ -573,8 +573,10 @@
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-lansilove",
+					"-framework UniformTypeIdentifiers",
 				);
 				PRODUCT_NAME = Ascension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.byteproject.Ascension;
 				PROVISIONING_PROFILE = "";
 				SDKROOT = macosx;
 			};
@@ -607,8 +609,10 @@
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-lansilove",
+					"-framework UniformTypeIdentifiers",
 				);
 				PRODUCT_NAME = Ascension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.byteproject.Ascension;
 				PROVISIONING_PROFILE = "";
 				SDKROOT = macosx;
 			};

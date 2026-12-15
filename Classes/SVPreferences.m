@@ -22,7 +22,7 @@
 
 - (id)init
 {
-    if (self == [super init]) 
+    if ((self = [super init]))
 	{
 		// Initialize the theme array.
 		self.themesArray = [[NSMutableArray alloc] init];
@@ -76,10 +76,10 @@
     
     // Set viewer mode slider button state.
     if ([defaults boolForKey:@"viewerMode"] == YES) {
-        [self.viewerModeSlider setState:NSOnState animate:NO];
+        [self.viewerModeSlider setState:NSControlStateValueOn animate:NO];
     }
     else {
-        [self.viewerModeSlider setState:NSOffState animate:NO];
+        [self.viewerModeSlider setState:NSControlStateValueOff animate:NO];
     }
     
     // Change font information label to something that makes sense.
@@ -255,7 +255,7 @@
 	[nc postNotificationName:@"AppClosing" object:self];
     
     // Reset slider button state
-    [self.viewerModeSlider setState:NSOffState animate:YES];
+    [self.viewerModeSlider setState:NSControlStateValueOff animate:YES];
     [nc postNotificationName:@"ToggleSliderStateChange" object:self];
 	
 	[self sendFontColorChangeNote];
@@ -293,11 +293,11 @@
     NSNotificationCenter *nc = [NSNotificationCenter defaultCenter];
     
     // Check whether the viewer mode is turned ON or OFF now.
-    if (self.viewerModeSlider.state == NSOffState) {
+    if (self.viewerModeSlider.state == NSControlStateValueOff) {
         [defaults setBool:NO forKey:@"viewerMode"];
         [nc postNotificationName:@"UnlockEditor" object:self];
     }    
-    else if (self.viewerModeSlider.state == NSOnState) {
+    else if (self.viewerModeSlider.state == NSControlStateValueOn) {
         [defaults setBool:YES forKey:@"viewerMode"];
         [nc postNotificationName:@"LockEditor" object:self];
     }
@@ -849,9 +849,9 @@
 
 - (void)clearThemesArray
 {
-	for (id aThemeObject in self.themesArray) {
-		[[self mutableArrayValueForKey:@"themesArray"] removeObject:aThemeObject];
-	}
+	// Mutating the array while fast-enumerating it raises an exception, so
+	// clear it in one go through the KVC-compliant accessor instead.
+	[[self mutableArrayValueForKey:@"themesArray"] removeAllObjects];
 }
 
 - (NSString *)pathForThemeLibraryFile
