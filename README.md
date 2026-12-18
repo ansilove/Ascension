@@ -37,6 +37,11 @@ brew install --cask vigo/ascension/ascension
 - [libansilove](https://github.com/ansilove/libansilove) (install with
   `brew install libansilove`)
 
+Homebrew is only needed to **build** the app: a build phase bundles
+libansilove and its dependencies into `Ascension.app/Contents/Frameworks`
+(see `scripts/bundle-libansilove.sh`), so the built app is self-contained
+and runs on machines without Homebrew.
+
 ## Building
 
 ```bash
@@ -57,6 +62,7 @@ Build and run from Xcode (`Cmd+R`).
 - Updated deployment target to macOS 27.2
 - Removed deprecated `NSToolbarItem` min/max sizing and opted into secure
   restorable state
+- Bundle libansilove into the app bundle so it runs without Homebrew
 - Cleaned up Xcode project configuration
 
 ## Version
