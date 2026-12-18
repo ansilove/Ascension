@@ -45,6 +45,7 @@
 		F8835769120F24ED00D18794 /* SVPreferencesWC.m in Sources */ = {isa = PBXBuildFile; fileRef = F8835765120F24ED00D18794 /* SVPreferencesWC.m */; };
 		F8835778120F251F00D18794 /* Ascension.icns in Resources */ = {isa = PBXBuildFile; fileRef = F8835773120F251F00D18794 /* Ascension.icns */; };
 		F889371215C3EB880084C077 /* SVAscensionDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = F889371115C3EB880084C077 /* SVAscensionDelegate.m */; };
+		5A570001AAAA0000000000A3 /* SVAutoSizingToolbarItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A570001AAAA0000000000A2 /* SVAutoSizingToolbarItem.m */; };
 		F898A66114633ED30008E3CD /* License.rtf in Resources */ = {isa = PBXBuildFile; fileRef = F898A65F14633ED30008E3CD /* License.rtf */; };
 		F8B8454C15436EFB00784F17 /* SVToggleSlider.m in Sources */ = {isa = PBXBuildFile; fileRef = F8B8454B15436EFB00784F17 /* SVToggleSlider.m */; };
 		F8C559521A78291D00A7A149 /* ansiTemplate.tiff in Resources */ = {isa = PBXBuildFile; fileRef = F8C5594D1A78291D00A7A149 /* ansiTemplate.tiff */; };
@@ -145,6 +146,8 @@
 		F8835784120F256900D18794 /* Terminus.dfont */ = {isa = PBXFileReference; lastKnownFileType = file; path = Terminus.dfont; sourceTree = "<group>"; };
 		F889371015C3EB880084C077 /* SVAscensionDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = SVAscensionDelegate.h; path = Classes/SVAscensionDelegate.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		F889371115C3EB880084C077 /* SVAscensionDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; lineEnding = 0; name = SVAscensionDelegate.m; path = Classes/SVAscensionDelegate.m; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objc; };
+		5A570001AAAA0000000000A1 /* SVAutoSizingToolbarItem.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = SVAutoSizingToolbarItem.h; path = Classes/SVAutoSizingToolbarItem.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
+		5A570001AAAA0000000000A2 /* SVAutoSizingToolbarItem.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; lineEnding = 0; name = SVAutoSizingToolbarItem.m; path = Classes/SVAutoSizingToolbarItem.m; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objc; };
 		F898A66014633ED30008E3CD /* English */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; name = English; path = English.lproj/License.rtf; sourceTree = "<group>"; };
 		F8B8454A15436EFB00784F17 /* SVToggleSlider.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = SVToggleSlider.h; path = Classes/SVToggleSlider.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		F8B8454B15436EFB00784F17 /* SVToggleSlider.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; lineEnding = 0; name = SVToggleSlider.m; path = Classes/SVToggleSlider.m; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objc; };
@@ -177,6 +180,28 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		5A570001AAAA0000000000B1 /* Bundle libansilove */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Bundle libansilove";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "sh \"${SRCROOT}/scripts/bundle-libansilove.sh\"";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXGroup section */
 		1058C7A6FEA54F5311CA2CBB /* Linked Frameworks */ = {
@@ -247,6 +272,8 @@
 				F872613A145CBF2F00821B70 /* SVEpicAboutBox.m */,
 				F889371015C3EB880084C077 /* SVAscensionDelegate.h */,
 				F889371115C3EB880084C077 /* SVAscensionDelegate.m */,
+				5A570001AAAA0000000000A1 /* SVAutoSizingToolbarItem.h */,
+				5A570001AAAA0000000000A2 /* SVAutoSizingToolbarItem.m */,
 			);
 			name = Classes;
 			sourceTree = "<group>";
@@ -360,6 +387,7 @@
 				F8DBE75A132D5D3400A9F868 /* CopyFiles */,
 				8D15AC300486D014006FF6A4 /* Sources */,
 				8D15AC330486D014006FF6A4 /* Frameworks */,
+				5A570001AAAA0000000000B1 /* Bundle libansilove */,
 				F808697411C8C56100680E85 /* Copy Files */,
 			);
 			buildRules = (
@@ -477,6 +505,7 @@
 				F828086617CD447C00FA530F /* NSImage+SVExtensions.m in Sources */,
 				F8B8454C15436EFB00784F17 /* SVToggleSlider.m in Sources */,
 				F889371215C3EB880084C077 /* SVAscensionDelegate.m in Sources */,
+				5A570001AAAA0000000000A3 /* SVAutoSizingToolbarItem.m in Sources */,
 				AA000001AAAAAA0000000001 /* ALAnsiGenerator.m in Sources */,
 				AA000001AAAAAA0000000002 /* ALSauceMachine.m in Sources */,
 			);
@@ -569,12 +598,14 @@
 					"$(inherited)",
 					/opt/homebrew/lib,
 				);
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MACOSX_DEPLOYMENT_TARGET = 27.2;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-lansilove",
+					"-framework UniformTypeIdentifiers",
 				);
 				PRODUCT_NAME = Ascension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.byteproject.Ascension;
 				PROVISIONING_PROFILE = "";
 				SDKROOT = macosx;
 			};
@@ -603,12 +634,14 @@
 					"$(inherited)",
 					/opt/homebrew/lib,
 				);
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MACOSX_DEPLOYMENT_TARGET = 27.2;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-lansilove",
+					"-framework UniformTypeIdentifiers",
 				);
 				PRODUCT_NAME = Ascension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.byteproject.Ascension;
 				PROVISIONING_PROFILE = "";
 				SDKROOT = macosx;
 			};

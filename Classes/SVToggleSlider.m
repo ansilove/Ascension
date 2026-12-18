@@ -107,7 +107,7 @@
 
 -(NSInteger)state
 {
-    return state ? NSOnState : NSOffState;
+    return state ? NSControlStateValueOn : NSControlStateValueOff;
 }
 
 -(void)animateTo:(int)x
@@ -142,7 +142,7 @@
     if(newstate == [self state])
         return;
     
-    int x = newstate == NSOnState ? KNOB_MAX_X : 0;
+    int x = newstate == NSControlStateValueOn ? KNOB_MAX_X : 0;
     
     //TODO animate if  we are visible and otherwise don't
     if(animate)
@@ -150,7 +150,7 @@
     else
         [self setNeedsDisplay:YES];
     
-    state = newstate == NSOnState ? true : false;
+    state = newstate == NSControlStateValueOn ? true : false;
 	
     
 	location.x = x;

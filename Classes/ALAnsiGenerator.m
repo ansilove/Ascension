@@ -60,28 +60,36 @@ static uint8_t ALFontConstantFromString(NSString *fontName)
 
 typedef int (*AnsiloveFormatHandler)(struct ansilove_ctx *, struct ansilove_options *);
 
+// Resolve the libansilove format entry point for a given file extension.
+//
+// The handlers are returned as plain function pointers. Round-tripping a
+// function pointer through -[NSValue valueWithPointer:] (void *) is not
+// guaranteed by C and is specifically fragile on arm64e with pointer
+// authentication, so it is avoided here.
 static AnsiloveFormatHandler ALFormatHandlerForExtension(NSString *extension)
 {
-    static NSDictionary *handlerMap = nil;
-    static dispatch_once_t onceToken;
-    dispatch_once(&onceToken, ^{
-        handlerMap = @{
-            @"ans" : [NSValue valueWithPointer:ansilove_ansi],
-            @"bin" : [NSValue valueWithPointer:ansilove_binary],
-            @"idf" : [NSValue valueWithPointer:ansilove_icedraw],
-            @"pcb" : [NSValue valueWithPointer:ansilove_pcboard],
-            @"xb"  : [NSValue valueWithPointer:ansilove_xbin],
-            @"adf" : [NSValue valueWithPointer:ansilove_artworx],
-            @"tnd" : [NSValue valueWithPointer:ansilove_tundra],
-        };
-    });
+    NSString *ext = [extension lowercaseString];
 
-    NSValue *handler = handlerMap[[extension lowercaseString]];
-    if (handler) {
-        return [handler pointerValue];
+    if ([ext isEqualToString:@"bin"]) {
+        return ansilove_binary;
+    }
+    if ([ext isEqualToString:@"idf"]) {
+        return ansilove_icedraw;
+    }
+    if ([ext isEqualToString:@"pcb"]) {
+        return ansilove_pcboard;
+    }
+    if ([ext isEqualToString:@"xb"]) {
+        return ansilove_xbin;
+    }
+    if ([ext isEqualToString:@"adf"]) {
+        return ansilove_artworx;
+    }
+    if ([ext isEqualToString:@"tnd"]) {
+        return ansilove_tundra;
     }
 
-    // Default for .nfo, .diz, .asc, .txt and other text formats.
+    // Default for .ans, .nfo, .diz, .asc, .txt and other text formats.
     return ansilove_ansi;
 }
 

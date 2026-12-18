@@ -434,9 +434,7 @@
             </view>
             <toolbar key="toolbar" implicitIdentifier="D5BF2268-30C1-4EAF-BF29-17E8A26A934F" displayMode="iconOnly" sizeMode="regular" id="100055">
                 <allowedToolbarItems>
-                    <toolbarItem implicitItemIdentifier="81B78606-5B89-4F28-A1A7-66ED078083F2" label="Info" paletteLabel="Info" toolTip="show file information" image="info" id="100626">
-                        <size key="minSize" width="26" height="25"/>
-                        <size key="maxSize" width="34" height="25"/>
+                    <toolbarItem implicitItemIdentifier="81B78606-5B89-4F28-A1A7-66ED078083F2" label="Info" paletteLabel="Info" toolTip="show file information" image="info" customClass="SVAutoSizingToolbarItem" id="100626">
                         <button key="view" verticalHuggingPriority="750" id="100624">
                             <rect key="frame" x="12" y="14" width="33" height="25"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
@@ -449,9 +447,7 @@
                             <action selector="showFileInfoPopover:" target="-2" id="100694"/>
                         </connections>
                     </toolbarItem>
-                    <toolbarItem implicitItemIdentifier="243C92A9-ECCC-4C2B-88E9-D3DB130B5E1C" label="Export" paletteLabel="Export" toolTip="export PNG image" image="export" id="100673">
-                        <size key="minSize" width="26" height="25"/>
-                        <size key="maxSize" width="34" height="25"/>
+                    <toolbarItem implicitItemIdentifier="243C92A9-ECCC-4C2B-88E9-D3DB130B5E1C" label="Export" paletteLabel="Export" toolTip="export PNG image" image="export" customClass="SVAutoSizingToolbarItem" id="100673">
                         <button key="view" verticalHuggingPriority="750" id="100674">
                             <rect key="frame" x="8" y="14" width="34" height="25"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
@@ -464,9 +460,7 @@
                             <action selector="exportAsImage:" target="-2" id="100695"/>
                         </connections>
                     </toolbarItem>
-                    <toolbarItem implicitItemIdentifier="BC031AD1-C46B-4B4D-877C-3454B6C59820" label="Sauce" paletteLabel="Sauce" toolTip="investigate SAUCE record" image="sauce" id="100681">
-                        <size key="minSize" width="26" height="25"/>
-                        <size key="maxSize" width="34" height="25"/>
+                    <toolbarItem implicitItemIdentifier="BC031AD1-C46B-4B4D-877C-3454B6C59820" label="Sauce" paletteLabel="Sauce" toolTip="investigate SAUCE record" image="sauce" customClass="SVAutoSizingToolbarItem" id="100681">
                         <button key="view" verticalHuggingPriority="750" id="100682">
                             <rect key="frame" x="28" y="14" width="34" height="25"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
@@ -479,9 +473,7 @@
                             <action selector="showSauceRecord:" target="-2" id="100696"/>
                         </connections>
                     </toolbarItem>
-                    <toolbarItem implicitItemIdentifier="C605DA77-60CA-4A70-9E57-D86F48449E11" label="Share" paletteLabel="Share" toolTip="share document" id="100677">
-                        <size key="minSize" width="26" height="25"/>
-                        <size key="maxSize" width="34" height="25"/>
+                    <toolbarItem implicitItemIdentifier="C605DA77-60CA-4A70-9E57-D86F48449E11" label="Share" paletteLabel="Share" toolTip="share document" customClass="SVAutoSizingToolbarItem" id="100677">
                         <button key="view" verticalHuggingPriority="750" id="100678">
                             <rect key="frame" x="31" y="14" width="34" height="25"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
@@ -494,14 +486,11 @@
                             <action selector="shareDocument:" target="-2" id="100697"/>
                         </connections>
                     </toolbarItem>
-                    <toolbarItem implicitItemIdentifier="NSToolbarFlexibleSpaceItem" id="100061"/>
-                    <toolbarItem implicitItemIdentifier="NSToolbarSpaceItem" id="100060"/>
                 </allowedToolbarItems>
                 <defaultToolbarItems>
                     <toolbarItem reference="100626"/>
                     <toolbarItem reference="100681"/>
                     <toolbarItem reference="100673"/>
-                    <toolbarItem reference="100061"/>
                     <toolbarItem reference="100677"/>
                 </defaultToolbarItems>
             </toolbar>

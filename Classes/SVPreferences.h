@@ -20,6 +20,11 @@ typedef enum {
 
 @class SVToggleSlider;
 
+// Archive/unarchive helpers for NSColor preference values.
+// Handles modern keyed archives and legacy NSArchiver (typedstream) data.
+NSColor *SVUnarchiveColorData(id data);
+NSData *SVArchiveColorData(NSColor *color);
+
 @interface SVPreferences : NSObject
 
 // outlets

@@ -78,6 +78,14 @@
     return [defaults boolForKey:@"terminateAfterLastWindowIsClosed"];
 }
 
+- (BOOL)applicationSupportsSecureRestorableState:(NSApplication *)app
+{
+    // Opt in to secure restorable-state coding explicitly. AppKit already
+    // enables it on recent macOS versions, so not implementing this method
+    // logs a warning at every launch.
+    return YES;
+}
+
 - (void)applicationDidFinishLaunching:(NSNotification *)notification
 {
 	self.applicationHasStarted = YES;

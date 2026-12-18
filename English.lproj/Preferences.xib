@@ -29,27 +29,27 @@
             </view>
             <toolbar key="toolbar" implicitIdentifier="91CC4722-03A7-414D-93F6-1CB9C1B89D9F" autosavesConfiguration="NO" allowsUserCustomization="NO" displayMode="iconAndLabel" sizeMode="regular" id="11">
                 <allowedToolbarItems>
-                    <toolbarItem implicitItemIdentifier="741A0B11-1D7C-426C-8822-D00CCBA8F1B7" explicitItemIdentifier="General" label="General" paletteLabel="General" image="generalTemplate" id="19">
+                    <toolbarItem implicitItemIdentifier="741A0B11-1D7C-426C-8822-D00CCBA8F1B7" explicitItemIdentifier="General" label="General" paletteLabel="General" image="generalTemplate" customClass="SVAutoSizingToolbarItem" id="19">
                         <connections>
                             <action selector="switchView:" target="-2" id="28"/>
                         </connections>
                     </toolbarItem>
-                    <toolbarItem implicitItemIdentifier="7C808F77-2BF8-443D-9A1A-6F4080F37995" explicitItemIdentifier="Interface" label="Interface" paletteLabel="Interface" tag="1" image="interfaceTemplate" id="20">
+                    <toolbarItem implicitItemIdentifier="7C808F77-2BF8-443D-9A1A-6F4080F37995" explicitItemIdentifier="Interface" label="Interface" paletteLabel="Interface" tag="1" image="interfaceTemplate" customClass="SVAutoSizingToolbarItem" id="20">
                         <connections>
                             <action selector="switchView:" target="-2" id="29"/>
                         </connections>
                     </toolbarItem>
-                    <toolbarItem implicitItemIdentifier="A73B3FFC-80A3-4BA9-8D6F-6999FA00852C" explicitItemIdentifier="ANSI" label="ANSi" paletteLabel="ANSi" tag="2" image="ansiTemplate" id="860">
+                    <toolbarItem implicitItemIdentifier="A73B3FFC-80A3-4BA9-8D6F-6999FA00852C" explicitItemIdentifier="ANSI" label="ANSi" paletteLabel="ANSi" tag="2" image="ansiTemplate" customClass="SVAutoSizingToolbarItem" id="860">
                         <connections>
                             <action selector="switchView:" target="-2" id="861"/>
                         </connections>
                     </toolbarItem>
-                    <toolbarItem implicitItemIdentifier="0F7EBED7-67ED-4C4B-A135-E7CCFA561386" explicitItemIdentifier="ASCII" label="ASCII" paletteLabel="ASCII" tag="3" image="asciiTemplate" id="858">
+                    <toolbarItem implicitItemIdentifier="0F7EBED7-67ED-4C4B-A135-E7CCFA561386" explicitItemIdentifier="ASCII" label="ASCII" paletteLabel="ASCII" tag="3" image="asciiTemplate" customClass="SVAutoSizingToolbarItem" id="858">
                         <connections>
                             <action selector="switchView:" target="-2" id="859"/>
                         </connections>
                     </toolbarItem>
-                    <toolbarItem implicitItemIdentifier="BAD108B5-5279-428B-8501-26017F4B6B5B" explicitItemIdentifier="Themes" label="Themes" paletteLabel="Themes" tag="4" image="themesTemplate" id="856">
+                    <toolbarItem implicitItemIdentifier="BAD108B5-5279-428B-8501-26017F4B6B5B" explicitItemIdentifier="Themes" label="Themes" paletteLabel="Themes" tag="4" image="themesTemplate" customClass="SVAutoSizingToolbarItem" id="856">
                         <connections>
                             <action selector="switchView:" target="-2" id="857"/>
                         </connections>
@@ -880,7 +880,7 @@
                         <action selector="changeBgrndColor:" target="119" id="158"/>
                         <binding destination="42" name="value" keyPath="values.backgroundColor" id="165">
                             <dictionary key="options">
-                                <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                <string key="NSValueTransformerName">SVColorArchiveTransformer</string>
                             </dictionary>
                         </binding>
                     </connections>
@@ -902,7 +902,7 @@
                         <action selector="changeFontColor:" target="119" id="155"/>
                         <binding destination="42" name="value" keyPath="values.fontColor" id="153">
                             <dictionary key="options">
-                                <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                <string key="NSValueTransformerName">SVColorArchiveTransformer</string>
                             </dictionary>
                         </binding>
                     </connections>
@@ -924,7 +924,7 @@
                         <action selector="changeLinkColor:" target="119" id="184"/>
                         <binding destination="42" name="value" keyPath="values.linkColor" id="188">
                             <dictionary key="options">
-                                <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                <string key="NSValueTransformerName">SVColorArchiveTransformer</string>
                             </dictionary>
                         </binding>
                     </connections>
@@ -955,7 +955,7 @@
                         <action selector="changeCursorColor:" target="119" id="177"/>
                         <binding destination="42" name="value" keyPath="values.cursorColor" id="182">
                             <dictionary key="options">
-                                <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                <string key="NSValueTransformerName">SVColorArchiveTransformer</string>
                             </dictionary>
                         </binding>
                     </connections>
@@ -968,7 +968,7 @@
                         <action selector="changeSelectionColor:" target="119" id="281"/>
                         <binding destination="42" name="value" keyPath="values.selectionColor" id="284">
                             <dictionary key="options">
-                                <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                <string key="NSValueTransformerName">SVColorArchiveTransformer</string>
                             </dictionary>
                         </binding>
                     </connections>

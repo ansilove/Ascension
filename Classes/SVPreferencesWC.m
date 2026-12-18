@@ -108,7 +108,7 @@
 	[NSAnimationContext beginGrouping];
 	[[NSAnimationContext currentContext] setDuration:0.1];
 	
-	if ([[NSApp currentEvent] modifierFlags] & NSShiftKeyMask)
+	if ([[NSApp currentEvent] modifierFlags] & NSEventModifierFlagShift)
 	    [[NSAnimationContext currentContext] setDuration:1.0];
 	
 	[[[self.window contentView] animator] replaceSubview:previousView with:view];

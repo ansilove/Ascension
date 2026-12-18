@@ -16,6 +16,7 @@
 #import "NSImage+SVExtensions.h"
 #import "RFOverlayScrollView.h"
 #import "RFOverlayScroller.h"
+#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 
 // helpers
 #define ansiEscapeSeq @"[0m"
@@ -51,7 +52,7 @@
 
 - (id)init
 {
-   if (self == [super init]) 
+   if ((self = [super init]))
    {
 	   // If there is no content string, create one.
 	   if (self.contentString == nil) {
@@ -165,6 +166,11 @@
 	// Add our custom UI elements.
 	[self createInterface];
 	
+    // Insert the flexible space item programmatically so it is not decoded
+    // from the nib archive (see SVAutoSizingToolbarItem for the rationale).
+    // Index 3 restores the original order: Info, Sauce, Export, space, Share.
+    [self.appToolbar insertItemWithItemIdentifier:NSToolbarFlexibleSpaceItemIdentifier atIndex:3];
+	
 	// Assign our attributed string.
 	if ([self string] != nil) {
 		[self.ansiTextView.textStorage setAttributedString:[self string]];
@@ -179,7 +185,7 @@
 	if (self.contentString.length < 1 && self.isUsingAnsiLove == NO)
     {
 		self.newContentWidth = [defaults floatForKey:@"newContentWidth"];
-		self.newContentHeight = [defaults floatForKey:@"newContentWidth"];
+		self.newContentHeight = [defaults floatForKey:@"newContentHeight"];
         
         // Apply content hight and width for new documents.
         [self.mainWindow setContentSize:NSMakeSize(self.newContentWidth, self.newContentHeight)];
@@ -272,7 +278,9 @@
         // Hack to surpress adding .NFO to files with custom suffix.
         [savePanel setNameFieldStringValue:[self displayName]];
     }
-    [savePanel setAllowsOtherFileTypes:YES];
+    // Equivalent to the deprecated -setAllowsOtherFileTypes:YES:
+    // giving the panel UTTypeData lets the user save with any file suffix.
+    savePanel.allowedContentTypes = @[UTTypeData];
     
     return YES;
 }
@@ -674,10 +682,8 @@
     [self.exportPanel setDirectoryURL:workingDirectory];
     [self.exportPanel setNameFieldStringValue:[NSString stringWithFormat:@"%@.png", fileNameWithoutSuffix]];
 
-    // Register PNG as only legitimate suffix.
-    NSArray *reqOutTypes = [NSArray arrayWithObjects:@"png", nil];
-    [self.exportPanel setAllowedFileTypes:reqOutTypes];
-    [self.exportPanel setAllowsOtherFileTypes:NO];
+    // Register PNG as the only legitimate content type.
+    self.exportPanel.allowedContentTypes = @[UTTypePNG];
 
     // Let's optionally see the PNG extension in exportPanel.
     [self.exportPanel setCanSelectHiddenExtension:YES];
@@ -881,27 +887,27 @@
 
 	// Read font color data from user defaults.
 	NSData *fontColorData = [defaults objectForKey:@"fontColor"];
-	self.fontColor = [NSKeyedUnarchiver unarchivedObjectOfClass:[NSColor class] fromData:fontColorData error:nil];
+	self.fontColor = SVUnarchiveColorData(fontColorData);
 	if (!self.fontColor) self.fontColor = [NSColor whiteColor];
 
 	// Restore background color data from user defaults.
 	NSData *bgrndColorData = [defaults objectForKey:@"backgroundColor"];
-	self.backgroundColor = [NSKeyedUnarchiver unarchivedObjectOfClass:[NSColor class] fromData:bgrndColorData error:nil];
+	self.backgroundColor = SVUnarchiveColorData(bgrndColorData);
 	if (!self.backgroundColor) self.backgroundColor = [NSColor blackColor];
 
 	// Load cursor color data from the user defaults.
 	NSData *cursorColorData = [defaults objectForKey:@"cursorColor"];
-	self.cursorColor = [NSKeyedUnarchiver unarchivedObjectOfClass:[NSColor class] fromData:cursorColorData error:nil];
+	self.cursorColor = SVUnarchiveColorData(cursorColorData);
 	if (!self.cursorColor) self.cursorColor = [NSColor whiteColor];
 
 	// Get the link color data from user defaults.
 	NSData *linkColorData = [defaults objectForKey:@"linkColor"];
-	self.linkColor = [NSKeyedUnarchiver unarchivedObjectOfClass:[NSColor class] fromData:linkColorData error:nil];
+	self.linkColor = SVUnarchiveColorData(linkColorData);
 	if (!self.linkColor) self.linkColor = [NSColor greenColor];
 
 	// Restore color data for selected text from user defaults.
 	NSData *selectionColorData = [defaults objectForKey:@"selectionColor"];
-	self.selectionColor = [NSKeyedUnarchiver unarchivedObjectOfClass:[NSColor class] fromData:selectionColorData error:nil];
+	self.selectionColor = SVUnarchiveColorData(selectionColorData);
 	if (!self.selectionColor) self.selectionColor = [NSColor colorWithWhite:0.2 alpha:1.0];
 }
 
@@ -1835,7 +1841,7 @@
 {
 	// Get the fileSize as NSNumber and return it as string.
 	NSFileManager *fileManager = [NSFileManager new];
-	NSNumber *fSize = [NSNumber numberWithInt:([[fileManager attributesOfItemAtPath:self.iFilePath error:nil] fileSize])];
+	NSNumber *fSize = [NSNumber numberWithUnsignedLongLong:([[fileManager attributesOfItemAtPath:self.iFilePath error:nil] fileSize])];
 	return [NSString stringWithFormat:@"%@ bytes", fSize];
 }
 
@@ -1940,10 +1946,10 @@
     self.renderedAnsiImage.size = rep.size;
     [self.renderedAnsiImage addRepresentation:rep];
     
-    // To display our ANSi .png create an NSTextAttachment and corresponding cell.
-    NSTextAttachmentCell *attachmentCell = [[NSTextAttachmentCell alloc] initImageCell:self.renderedAnsiImage];
+    // To display our ANSi .png create an NSTextAttachment. Assigning the image
+    // directly replaces the deprecated NSTextAttachmentCell approach.
     NSTextAttachment *attachment = [NSTextAttachment new];
-    [attachment setAttachmentCell:attachmentCell];
+    attachment.image = self.renderedAnsiImage;
     
     // Now generate an attributed String with our .png attachment.
     NSAttributedString *imageString = [NSAttributedString new];
@@ -2157,10 +2163,10 @@
     self.renderedAnsiImage.size = rep.size;
     [self.renderedAnsiImage addRepresentation:rep];
     
-    // To display our ANSi .png create an NSTextAttachment and corresponding cell.
-    NSTextAttachmentCell *attachmentCell = [[NSTextAttachmentCell alloc] initImageCell:self.renderedAnsiImage];
+    // To display our ANSi .png create an NSTextAttachment. Assigning the image
+    // directly replaces the deprecated NSTextAttachmentCell approach.
     NSTextAttachment *attachment = [NSTextAttachment new];
-    [attachment setAttachmentCell:attachmentCell];
+    attachment.image = self.renderedAnsiImage;
     
     // Now generate an attributed String with our .png attachment.
     NSAttributedString *imageString = [NSAttributedString new];

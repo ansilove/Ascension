@@ -15,6 +15,86 @@
 
 #define selfBundleID @"com.byteproject.Ascension"
 
+#pragma mark -
+#pragma mark Color archive helpers
+
+static NSSet *SVAllowedColorClasses(void)
+{
+	return [NSSet setWithObjects:[NSColor class],
+	        [NSColorSpace class],
+	        [NSString class],
+	        [NSNumber class],
+	        [NSArray class],
+	        [NSDictionary class],
+	        [NSData class],
+	        nil];
+}
+
+NSColor *SVUnarchiveColorData(id data)
+{
+	if (![data isKindOfClass:[NSData class]]) return nil;
+
+	NSColor *color = nil;
+	@try {
+		color = [NSKeyedUnarchiver unarchivedObjectOfClasses:SVAllowedColorClasses()
+		                                            fromData:(NSData *)data
+		                                               error:NULL];
+	} @catch (NSException *exception) {
+		color = nil;
+	}
+	if ([color isKindOfClass:[NSColor class]]) return color;
+
+	// Legacy defaults written by NSArchiver (typedstream) before macOS 10.14.
+	@try {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+		id legacy = [NSUnarchiver unarchiveObjectWithData:(NSData *)data];
+#pragma clang diagnostic pop
+		if ([legacy isKindOfClass:[NSColor class]]) return legacy;
+	} @catch (NSException *exception) {
+		(void)exception;
+	}
+
+	return nil;
+}
+
+NSData *SVArchiveColorData(NSColor *color)
+{
+	if (![color isKindOfClass:[NSColor class]]) return nil;
+	return [NSKeyedArchiver archivedDataWithRootObject:color
+	                          requiringSecureCoding:YES
+	                                          error:NULL];
+}
+
+static void SVMigrateLegacyColorDefaults(void)
+{
+	NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+	NSArray *keys = @[@"fontColor", @"backgroundColor", @"cursorColor",
+	                  @"linkColor", @"selectionColor"];
+	for (NSString *key in keys) {
+		id data = [defaults objectForKey:key];
+		if (![data isKindOfClass:[NSData class]]) continue;
+
+		id color = nil;
+		@try {
+			color = [NSKeyedUnarchiver unarchivedObjectOfClasses:SVAllowedColorClasses()
+			                                            fromData:(NSData *)data
+			                                               error:NULL];
+		} @catch (NSException *exception) {
+			color = nil;
+		}
+		if ([color isKindOfClass:[NSColor class]]) continue;
+
+		color = SVUnarchiveColorData(data);
+		if ([color isKindOfClass:[NSColor class]]) {
+			NSData *modern = SVArchiveColorData(color);
+			if (modern) {
+				[defaults setObject:modern forKey:key];
+			}
+		}
+	}
+}
+
 @implementation SVPreferences
 
 # pragma mark -
@@ -22,7 +102,7 @@
 
 - (id)init
 {
-    if (self == [super init]) 
+    if ((self = [super init]))
 	{
 		// Initialize the theme array.
 		self.themesArray = [[NSMutableArray alloc] init];
@@ -76,10 +156,10 @@
     
     // Set viewer mode slider button state.
     if ([defaults boolForKey:@"viewerMode"] == YES) {
-        [self.viewerModeSlider setState:NSOnState animate:NO];
+        [self.viewerModeSlider setState:NSControlStateValueOn animate:NO];
     }
     else {
-        [self.viewerModeSlider setState:NSOffState animate:NO];
+        [self.viewerModeSlider setState:NSControlStateValueOff animate:NO];
     }
     
     // Change font information label to something that makes sense.
@@ -194,6 +274,9 @@
 		NSData *selectionColorData = [NSKeyedArchiver archivedDataWithRootObject:customGrayScale requiringSecureCoding:YES error:nil];
 		[defaults setObject:selectionColorData forKey:@"selectionColor"];
 	}
+
+	// Convert colour values written by older versions (typedstream) to secure keyed archives.
+	SVMigrateLegacyColorDefaults();
 }
 
 - (IBAction)restoreUserDefaults:(id)sender
@@ -255,7 +338,7 @@
 	[nc postNotificationName:@"AppClosing" object:self];
     
     // Reset slider button state
-    [self.viewerModeSlider setState:NSOffState animate:YES];
+    [self.viewerModeSlider setState:NSControlStateValueOff animate:YES];
     [nc postNotificationName:@"ToggleSliderStateChange" object:self];
 	
 	[self sendFontColorChangeNote];
@@ -293,11 +376,11 @@
     NSNotificationCenter *nc = [NSNotificationCenter defaultCenter];
     
     // Check whether the viewer mode is turned ON or OFF now.
-    if (self.viewerModeSlider.state == NSOffState) {
+    if (self.viewerModeSlider.state == NSControlStateValueOff) {
         [defaults setBool:NO forKey:@"viewerMode"];
         [nc postNotificationName:@"UnlockEditor" object:self];
     }    
-    else if (self.viewerModeSlider.state == NSOnState) {
+    else if (self.viewerModeSlider.state == NSControlStateValueOn) {
         [defaults setBool:YES forKey:@"viewerMode"];
         [nc postNotificationName:@"LockEditor" object:self];
     }
@@ -849,9 +932,9 @@
 
 - (void)clearThemesArray
 {
-	for (id aThemeObject in self.themesArray) {
-		[[self mutableArrayValueForKey:@"themesArray"] removeObject:aThemeObject];
-	}
+	// Mutating the array while fast-enumerating it raises an exception, so
+	// clear it in one go through the KVC-compliant accessor instead.
+	[[self mutableArrayValueForKey:@"themesArray"] removeAllObjects];
 }
 
 - (NSString *)pathForThemeLibraryFile
@@ -880,26 +963,103 @@
 	rootObject = [NSMutableDictionary dictionary];
 	[rootObject setValue:self.themesArray forKey:@"themesArray"];
 	
-	NSData *data = [NSKeyedArchiver archivedDataWithRootObject:rootObject requiringSecureCoding:NO error:nil];
+	NSData *data = [NSKeyedArchiver archivedDataWithRootObject:rootObject requiringSecureCoding:YES error:nil];
 	[data writeToFile:path atomically:YES];
 }
 
 - (void)loadThemeLibraryFromDisk
 {
 	NSString *path = self.pathForThemeLibraryFile;
-	
-	NSDictionary *rootObject;
+
+	NSDictionary *rootObject = nil;
+	BOOL loadedLegacy = NO;
 	NSData *data = [NSData dataWithContentsOfFile:path];
 	if (data) {
-		rootObject = [NSKeyedUnarchiver unarchivedObjectOfClasses:[NSSet setWithObjects:[NSDictionary class], [NSMutableDictionary class], [NSMutableArray class], [NSArray class], [SVThemeObject class], [NSString class], [NSColor class], nil] fromData:data error:nil];
+		NSSet *allowedClasses = [NSSet setWithObjects:[NSDictionary class],
+		                        [NSMutableDictionary class],
+		                        [NSArray class],
+		                        [NSMutableArray class],
+		                        [SVThemeObject class],
+		                        [NSString class],
+		                        [NSColor class],
+		                        [NSColorSpace class],
+		                        [NSNumber class],
+		                        [NSData class],
+		                        nil];
+		@try {
+			rootObject = [NSKeyedUnarchiver unarchivedObjectOfClasses:allowedClasses
+			                                                 fromData:data
+			                                                    error:NULL];
+		} @catch (NSException *exception) {
+			rootObject = nil;
+		}
+		if (![rootObject isKindOfClass:[NSDictionary class]]) {
+			// Keyed archives written before SVThemeObject adopted NSSecureCoding.
+			@try {
+				NSKeyedUnarchiver *unarchiver = [[NSKeyedUnarchiver alloc] initForReadingFromData:data error:NULL];
+				unarchiver.requiresSecureCoding = NO;
+				id legacy = [unarchiver decodeObjectForKey:NSKeyedArchiveRootObjectKey];
+				[unarchiver finishDecoding];
+				if ([legacy isKindOfClass:[NSDictionary class]]) {
+					rootObject = legacy;
+					loadedLegacy = YES;
+				}
+			} @catch (NSException *exception) {
+				rootObject = nil;
+			}
+		}
 	}
 	if ([rootObject valueForKey:@"themesArray"] != nil)
 	{
 		self.themesArray = [rootObject valueForKey:@"themesArray"];
+		if (loadedLegacy) {
+			// Persist the theme library in the modern secure format.
+			[self saveThemeLibraryToDisk:nil];
+		}
 	}
 	else {
 		[self generateStandardThemes];
 	}
+}
+
+@end
+
+#pragma mark -
+#pragma mark Color archive transformer
+
+// Replaces the deprecated NSUnarchiveFromData / NSKeyedUnarchiveFromData
+// bindings transformers used by the colour wells in Preferences.xib.
+// Decodes both modern keyed archives and legacy typedstream data.
+
+@interface SVColorArchiveTransformer : NSValueTransformer
+@end
+
+@implementation SVColorArchiveTransformer
+
++ (void)load
+{
+	[self setValueTransformer:[[SVColorArchiveTransformer alloc] init]
+	                  forName:@"SVColorArchiveTransformer"];
+}
+
++ (BOOL)allowsReverseTransformation
+{
+	return YES;
+}
+
++ (Class)transformedValueClass
+{
+	return [NSColor class];
+}
+
+- (id)transformedValue:(id)value
+{
+	return SVUnarchiveColorData(value);
+}
+
+- (id)reverseTransformedValue:(id)value
+{
+	return SVArchiveColorData(value);
 }
 
 @end
