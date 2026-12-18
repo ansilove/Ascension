@@ -113,3 +113,19 @@ done
 
 count=$(echo "$all" | tr ' ' '\n' | sed '/^$/d' | wc -l | tr -d ' ')
 echo "bundle-libansilove: bundled $count dylibs into Frameworks"
+
+# install_name_tool invalidates the ad-hoc signatures of the modified code.
+# With CODE_SIGN_IDENTITY empty Xcode does not run its own signing step, so
+# re-sign the bundled dylibs and the app here.
+for f in $all; do
+  name="$(basename "$f")"
+  if ! codesign --force --sign - --timestamp=none "$FW_DIR/$name" >/dev/null 2>&1; then
+    echo "bundle-libansilove: codesign failed for $name" >&2
+    exit 1
+  fi
+done
+
+if ! codesign --force --sign - --timestamp=none "$APP" >/dev/null 2>&1; then
+  echo "bundle-libansilove: codesign failed for $APP" >&2
+  exit 1
+fi
