@@ -166,6 +166,11 @@
 	// Add our custom UI elements.
 	[self createInterface];
 	
+    // Insert the flexible space item programmatically so it is not decoded
+    // from the nib archive (see SVAutoSizingToolbarItem for the rationale).
+    // Index 3 restores the original order: Info, Sauce, Export, space, Share.
+    [self.appToolbar insertItemWithItemIdentifier:NSToolbarFlexibleSpaceItemIdentifier atIndex:3];
+	
 	// Assign our attributed string.
 	if ([self string] != nil) {
 		[self.ansiTextView.textStorage setAttributedString:[self string]];

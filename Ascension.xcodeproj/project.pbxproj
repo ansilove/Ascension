@@ -45,6 +45,7 @@
 		F8835769120F24ED00D18794 /* SVPreferencesWC.m in Sources */ = {isa = PBXBuildFile; fileRef = F8835765120F24ED00D18794 /* SVPreferencesWC.m */; };
 		F8835778120F251F00D18794 /* Ascension.icns in Resources */ = {isa = PBXBuildFile; fileRef = F8835773120F251F00D18794 /* Ascension.icns */; };
 		F889371215C3EB880084C077 /* SVAscensionDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = F889371115C3EB880084C077 /* SVAscensionDelegate.m */; };
+		5A570001AAAA0000000000A3 /* SVAutoSizingToolbarItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A570001AAAA0000000000A2 /* SVAutoSizingToolbarItem.m */; };
 		F898A66114633ED30008E3CD /* License.rtf in Resources */ = {isa = PBXBuildFile; fileRef = F898A65F14633ED30008E3CD /* License.rtf */; };
 		F8B8454C15436EFB00784F17 /* SVToggleSlider.m in Sources */ = {isa = PBXBuildFile; fileRef = F8B8454B15436EFB00784F17 /* SVToggleSlider.m */; };
 		F8C559521A78291D00A7A149 /* ansiTemplate.tiff in Resources */ = {isa = PBXBuildFile; fileRef = F8C5594D1A78291D00A7A149 /* ansiTemplate.tiff */; };
@@ -145,6 +146,8 @@
 		F8835784120F256900D18794 /* Terminus.dfont */ = {isa = PBXFileReference; lastKnownFileType = file; path = Terminus.dfont; sourceTree = "<group>"; };
 		F889371015C3EB880084C077 /* SVAscensionDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = SVAscensionDelegate.h; path = Classes/SVAscensionDelegate.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		F889371115C3EB880084C077 /* SVAscensionDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; lineEnding = 0; name = SVAscensionDelegate.m; path = Classes/SVAscensionDelegate.m; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objc; };
+		5A570001AAAA0000000000A1 /* SVAutoSizingToolbarItem.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = SVAutoSizingToolbarItem.h; path = Classes/SVAutoSizingToolbarItem.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
+		5A570001AAAA0000000000A2 /* SVAutoSizingToolbarItem.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; lineEnding = 0; name = SVAutoSizingToolbarItem.m; path = Classes/SVAutoSizingToolbarItem.m; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objc; };
 		F898A66014633ED30008E3CD /* English */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; name = English; path = English.lproj/License.rtf; sourceTree = "<group>"; };
 		F8B8454A15436EFB00784F17 /* SVToggleSlider.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = SVToggleSlider.h; path = Classes/SVToggleSlider.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		F8B8454B15436EFB00784F17 /* SVToggleSlider.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; lineEnding = 0; name = SVToggleSlider.m; path = Classes/SVToggleSlider.m; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objc; };
@@ -247,6 +250,8 @@
 				F872613A145CBF2F00821B70 /* SVEpicAboutBox.m */,
 				F889371015C3EB880084C077 /* SVAscensionDelegate.h */,
 				F889371115C3EB880084C077 /* SVAscensionDelegate.m */,
+				5A570001AAAA0000000000A1 /* SVAutoSizingToolbarItem.h */,
+				5A570001AAAA0000000000A2 /* SVAutoSizingToolbarItem.m */,
 			);
 			name = Classes;
 			sourceTree = "<group>";
@@ -477,6 +482,7 @@
 				F828086617CD447C00FA530F /* NSImage+SVExtensions.m in Sources */,
 				F8B8454C15436EFB00784F17 /* SVToggleSlider.m in Sources */,
 				F889371215C3EB880084C077 /* SVAscensionDelegate.m in Sources */,
+				5A570001AAAA0000000000A3 /* SVAutoSizingToolbarItem.m in Sources */,
 				AA000001AAAAAA0000000001 /* ALAnsiGenerator.m in Sources */,
 				AA000001AAAAAA0000000002 /* ALSauceMachine.m in Sources */,
 			);
@@ -569,7 +575,7 @@
 					"$(inherited)",
 					/opt/homebrew/lib,
 				);
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MACOSX_DEPLOYMENT_TARGET = 27.2;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-lansilove",
@@ -605,7 +611,7 @@
 					"$(inherited)",
 					/opt/homebrew/lib,
 				);
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MACOSX_DEPLOYMENT_TARGET = 27.2;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-lansilove",

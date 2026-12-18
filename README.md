@@ -32,8 +32,10 @@ brew install --cask vigo/ascension/ascension
 
 ### Requirements (building from source)
 
-- macOS 13.0 (Ventura) or later
-- Xcode 14+ for building from source
+- macOS 27.2 or later
+- Xcode 27+ for building from source
+- [libansilove](https://github.com/ansilove/libansilove) (install with
+  `brew install libansilove`)
 
 ## Building
 
@@ -52,7 +54,9 @@ Build and run from Xcode (`Cmd+R`).
 - Refactored **SVBlockDrawDocument** for modern Objective-C compatibility
 - Modernized **SVPreferences**, **SVThemeObject**, **SVToggleSlider**, and
   **SVEpicAboutBoxWC**
-- Updated deployment target to macOS 13.0
+- Updated deployment target to macOS 27.2
+- Removed deprecated `NSToolbarItem` min/max sizing and opted into secure
+  restorable state
 - Cleaned up Xcode project configuration
 
 ## Version
