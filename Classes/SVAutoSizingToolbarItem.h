@@ -11,13 +11,13 @@
 
 #import <Cocoa/Cocoa.h>
 
-// NSToolbarItem subclass that overrides the deprecated -minSize/-maxSize
-// properties. AppKit's own -[NSToolbarItem initWithCoder:] invokes the
-// deprecated setters while decoding toolbar items from nib archives, which
-// logs runtime-issue faults on current macOS versions. Overriding the
-// properties here keeps the archived values out of the item and lets the
-// system measure the item view automatically via constraints, as recommended
-// by the deprecation message.
+// NSToolbarItem subclass that ignores the deprecated minSize/maxSize setters.
+// AppKit's own -[NSToolbarItem initWithCoder:] invokes these setters while
+// decoding toolbar items from nib archives, which logs runtime-issue faults on
+// current macOS versions. Only the setters are overridden: the getters are
+// left to AppKit so it still measures the item content (image and label)
+// itself instead of computing a zero-sized content area. Overriding the
+// getters as well clips the toolbar item's image.
 @interface SVAutoSizingToolbarItem : NSToolbarItem
 
 @end

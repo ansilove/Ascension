@@ -13,22 +13,10 @@
 
 @implementation SVAutoSizingToolbarItem
 
-- (NSSize)minSize
-{
-    // Zero means "not set": let AppKit measure the item view automatically.
-    return NSZeroSize;
-}
-
 - (void)setMinSize:(NSSize)minSize
 {
     // Ignored on purpose; see the header for the rationale.
     (void)minSize;
-}
-
-- (NSSize)maxSize
-{
-    // Zero means "not set": let AppKit measure the item view automatically.
-    return NSZeroSize;
 }
 
 - (void)setMaxSize:(NSSize)maxSize
